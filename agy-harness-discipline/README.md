@@ -1,0 +1,11 @@
+# agy-harness-discipline
+
+Universal engineering, verification, search/output hygiene, subagent tiering, and longitudinal review rules for agent-assisted repositories.
+
+## Rules
+
+- `verify-e2e-wiring-before-claiming-done.md` — Prove end-to-end wiring from entrypoint to tests before claiming completion.
+- `two-stage-verification-loop.md` — Run scoped checks during iteration and full workspace gates once at boundaries.
+- `code-graph-and-bounded-outputs.md` — Prefer structural code indexes over blind grep and bound exploratory output.
+- `subagent-tier-and-cache-hygiene.md` — Match subagent model tier to task complexity and keep prompt caches warm.
+- `longitudinal-review-artifacts.md` — Store recurring repository reviews under the configured explainer root as manifest + Markdown + JSONL.
