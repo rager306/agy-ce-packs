@@ -20,6 +20,13 @@ const EXPECTED_PACKS = {
     "strict-yaml-skills-and-safe-workspace-writes.md",
     "zero-dep-esm-and-trusted-hook-loaders.md",
   ],
+  "formal-spec": [
+    "concurrency-outcomes-explicit.md",
+    "english-spec-is-source-of-truth.md",
+    "finite-bounds-and-tlc-before-code.md",
+    "model-what-not-how.md",
+    "tla-primed-or-unchanged-and-typeok.md",
+  ],
   "rust-workspace-harness": [
     "crate-scoped-cargo-iteration.md",
     "minimal-rust-verification-ladder.md",
@@ -207,6 +214,15 @@ test("every pack has a frontmatter-free README.md and valid top-level rules", ()
         .map((t) => t.trim())
         .filter(Boolean);
       assert.ok(tags.length >= 2, `${packId}/${fileName} must declare at least 2 tags`);
+
+      const statusMatch = fm.raw.match(/^status:\s*(.+)$/m);
+      if (statusMatch) {
+        const statusVal = statusMatch[1].trim().replace(/^["']|["']$/g, "");
+        assert.ok(
+          statusVal === "settled" || statusVal === "working-rule",
+          `${packId}/${fileName} status must be "settled" or "working-rule" (got ${JSON.stringify(statusVal)})`,
+        );
+      }
 
       assert.ok(fm.body.length >= 120, `${packId}/${fileName} body must contain prescriptive guidance`);
       assert.equal(
