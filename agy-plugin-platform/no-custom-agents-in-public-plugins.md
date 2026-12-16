@@ -5,6 +5,7 @@ applies_when:
   - adding subagent delegation or multi-perspective review workflows to an Antigravity skill
   - auditing an Antigravity plugin for quota impact, validation warnings, or IDE portability
 tags: [antigravity, plugins, quota, subagents]
+status: settled
 ---
 
 Keep general-purpose Antigravity plugins at the standard `1x` quota tier and clean under strict validation.

@@ -5,6 +5,7 @@ applies_when:
   - reviewing a PR or diff that introduces a new module, handler, or configuration flag
   - planning multi-unit work that connects storage, core logic, and an external interface
 tags: [verification, wiring, architecture, completeness]
+status: settled
 ---
 
 Every new capability must be verified end-to-end along the full **Intent -> Registration -> Runtime Wiring -> Test Proof** chain before work is marked complete.

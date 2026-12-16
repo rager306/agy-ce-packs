@@ -9,6 +9,7 @@ const EXPECTED_PACKS = {
   "agy-harness-discipline": [
     "code-graph-and-bounded-outputs.md",
     "longitudinal-review-artifacts.md",
+    "record-rejected-alternatives-in-decisions.md",
     "subagent-tier-and-cache-hygiene.md",
     "two-stage-verification-loop.md",
     "verify-e2e-wiring-before-claiming-done.md",
@@ -29,6 +30,7 @@ const EXPECTED_PACKS = {
   ],
   "rust-workspace-harness": [
     "crate-scoped-cargo-iteration.md",
+    "enforce-layer-boundaries-in-workspace.md",
     "minimal-rust-verification-ladder.md",
     "no-unwrap-or-expect-in-production-paths.md",
     "quiet-cargo-deny-and-bounded-test-output.md",
@@ -216,13 +218,12 @@ test("every pack has a frontmatter-free README.md and valid top-level rules", ()
       assert.ok(tags.length >= 2, `${packId}/${fileName} must declare at least 2 tags`);
 
       const statusMatch = fm.raw.match(/^status:\s*(.+)$/m);
-      if (statusMatch) {
-        const statusVal = statusMatch[1].trim().replace(/^["']|["']$/g, "");
-        assert.ok(
-          statusVal === "settled" || statusVal === "working-rule",
-          `${packId}/${fileName} status must be "settled" or "working-rule" (got ${JSON.stringify(statusVal)})`,
-        );
-      }
+      assert.ok(statusMatch, `${packId}/${fileName} must declare status ("settled" or "working-rule")`);
+      const statusVal = statusMatch[1].trim().replace(/^["']|["']$/g, "");
+      assert.ok(
+        statusVal === "settled" || statusVal === "working-rule",
+        `${packId}/${fileName} status must be "settled" or "working-rule" (got ${JSON.stringify(statusVal)})`,
+      );
 
       assert.ok(fm.body.length >= 120, `${packId}/${fileName} body must contain prescriptive guidance`);
       assert.equal(

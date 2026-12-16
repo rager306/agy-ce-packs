@@ -8,3 +8,4 @@ Prescriptive build, lint, error-handling, and verification rules for Rust worksp
 - `quiet-cargo-deny-and-bounded-test-output.md` — Pass `-L error` to `cargo deny` and keep test/build stdout compact.
 - `no-unwrap-or-expect-in-production-paths.md` — Propagate fallible results with typed errors instead of panicking in production paths.
 - `minimal-rust-verification-ladder.md` — Pick the lightest verification tool (proptest, Miri, loom/shuttle, sanitizers, Kani/Verus) matching the failure mode.
+- `enforce-layer-boundaries-in-workspace.md` — Enforce architectural layer boundaries via Cargo crate separation and `deny.toml` `[bans]` instead of prose conventions.

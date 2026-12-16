@@ -5,6 +5,7 @@ applies_when:
   - implementing review-diffing or maturity-tracking workflows that compare snapshots across commits
   - configuring Compound Engineering explainer storage for recurring repository audits
 tags: [review, artifacts, explainers, jsonl, longitudinal]
+status: working-rule
 ---
 
 Repositories that maintain recurring structured architecture or maturity reviews should store them as synchronized, diffable artifacts so follow-up waves measure concrete progress.

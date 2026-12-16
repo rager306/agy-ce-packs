@@ -5,6 +5,7 @@ applies_when:
   - reviewing cross-platform plugin compatibility across Linux, Windows cmd/PowerShell, and WSL
   - storing writable hook state or handling WSL UNC paths in synchronous hooks
 tags: [antigravity, hooks, security, cross-platform, esm]
+status: settled
 ---
 
 Antigravity hooks execute across Linux `sh`, Windows `cmd`, and WSL, so their runtime loader and I/O must be zero-dependency, portable, and safe against untrusted workspaces.

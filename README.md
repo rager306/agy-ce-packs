@@ -8,51 +8,53 @@ Compound Packs carry declarative rules only (zero Turn-1 context overhead): `ce-
 
 | Pack ID | Scope | Rules |
 | --- | --- | --- |
-| [`agy-harness-discipline`](./agy-harness-discipline/README.md) | Universal engineering, verification, search/output hygiene, subagent/cache discipline, and longitudinal review artifacts | 5 |
-| [`rust-workspace-harness`](./rust-workspace-harness/README.md) | Multi-crate Rust workspace iteration, `cargo deny`, panic-free production error paths, and minimal verification ladder | 4 |
+| [`agy-harness-discipline`](./agy-harness-discipline/README.md) | Universal engineering, verification, search/output hygiene, subagent/cache discipline, rejected-alternative ADRs, and longitudinal review artifacts | 6 |
+| [`rust-workspace-harness`](./rust-workspace-harness/README.md) | Multi-crate Rust workspace iteration, `cargo deny`, crate/ban layer boundaries, panic-free production error paths, and minimal verification ladder | 5 |
 | [`agy-plugin-platform`](./agy-plugin-platform/README.md) | Cross-platform Antigravity plugin, hook, transcript-parser, and strict-YAML skill invariants | 5 |
 | [`formal-spec`](./formal-spec/README.md) | Protocol-level concurrency specs, English-spec source of truth, TLA+ abstraction & `UNCHANGED`/`TypeOk` invariants, and headless TLC workflow | 5 |
 
 ## Install in Any Repository
 
-Add a `packs:` entry to `.compound-engineering/config.yaml` (team-shared) or `.compound-engineering/config.local.yaml` (personal additive override), pinned to an immutable release tag or commit SHA:
+Declare `uses:` in a root `compound.yaml` file (supported by Compound Engineering `>= 3.41.0` across Antigravity `agy`, `oh-my-pi`, Claude Code, and Codex), pinned to an immutable release tag or commit SHA:
 
 ### All four packs
 
 ```yaml
-packs:
+uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.1.0
+    ref: v1.2.0
 ```
 
 ### Rust workspace subset
 
 ```yaml
-packs:
+uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.1.0
+    ref: v1.2.0
     pack: [agy-harness-discipline, rust-workspace-harness]
 ```
 
 ### Rust concurrency / formal-spec pilot subset
 
 ```yaml
-packs:
+uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.1.0
+    ref: v1.2.0
     pack: [agy-harness-discipline, rust-workspace-harness, formal-spec]
 ```
 
 ### Antigravity plugin repository subset
 
 ```yaml
-packs:
+uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.1.0
+    ref: v1.2.0
     pack: [agy-harness-discipline, agy-plugin-platform]
 ```
 
-After updating `.compound-engineering/config.yaml`, run `/ce-setup` (or its bundled `scripts/check-health`) to verify each pack appears as `pack <id> (v1.1.0)` with zero errors or warnings.
+After updating `compound.yaml`, run `/ce-setup` (or its bundled `scripts/packs-resolve.py`) to verify each pack resolves at `v1.2.0` with zero errors or warnings.
+
+> Note: Compound Engineering `>= 3.41.0` retired the legacy `packs:` key in `.compound-engineering/config.yaml` in favor of root `compound.yaml` (`uses:`). Remove any legacy `packs:` block from `.compound-engineering/config.yaml` when migrating.
 
 ## Pack Layout Contract
 

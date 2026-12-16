@@ -5,6 +5,7 @@ applies_when:
   - designing repository search workflows, MCP tool responses, or CI summary scripts
   - authoring verification commands or debugging recipes for large codebases
 tags: [search, code-graph, cli-output, token-efficiency]
+status: settled
 ---
 
 Keep repository tooling and diagnostic scripts structural and bounded so oversized logs do not overflow context or force disk spills.

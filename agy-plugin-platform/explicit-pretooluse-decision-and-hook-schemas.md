@@ -5,6 +5,7 @@ applies_when:
   - editing hooks.json event matchers or injectSteps systemMessage payloads
   - debugging silently dropped hooks, unexpected tool denials, or prompt-cache churn from hooks
 tags: [antigravity, hooks, pretooluse, posttooluse, schema]
+status: settled
 ---
 
 Hook wire payloads must follow Antigravity's exact schema across versions so hooks neither break tool calls nor silently drop.

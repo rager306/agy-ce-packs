@@ -5,6 +5,7 @@ applies_when:
   - extracting tool calls, failures, or compaction checkpoints from transcript.jsonl
   - classifying root sessions vs spawned subagents or swarm workers
 tags: [antigravity, transcripts, telemetry, subagents]
+status: settled
 ---
 
 Live Antigravity `transcript.jsonl` records differ from generic chat-log formats and evolve across versions; parsers must match the live wire schema and fail safely on transient locks.

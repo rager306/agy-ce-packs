@@ -5,6 +5,7 @@ applies_when:
   - implementing concurrent state machines, lock-free structures, async coordination, or binary parsers
   - planning verification strategy for high-assurance Rust modules
 tags: [rust, verification, unsafe, concurrency, testing]
+status: working-rule
 ---
 
 Match the verification tool to the actual failure mode instead of relying on happy-path unit tests for memory or concurrency bugs — or over-engineering formal proofs for ordinary code.

@@ -5,6 +5,7 @@ applies_when:
   - implementing plugin scripts that write, restore, or mutate workspace files
   - adding leak-check suppressions or lockfile/cooldown logic to plugin scripts
 tags: [antigravity, skills, yaml, security, biome]
+status: settled
 ---
 
 Protect skill discovery, cross-platform parsing, and workspace integrity against parser strictness and filesystem edge cases.

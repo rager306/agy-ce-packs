@@ -5,6 +5,7 @@ applies_when:
   - parsing untrusted input, files, JSON, network payloads, or environment variables in Rust
   - refactoring error handling or panic paths in Rust crates
 tags: [rust, error-handling, panic-safety, reliability]
+status: settled
 ---
 
 Production Rust paths must handle failure explicitly rather than aborting the process on unexpected input or I/O errors.

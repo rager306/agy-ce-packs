@@ -5,6 +5,7 @@ applies_when:
   - running large Rust test suites or diagnostics in CI or an agent shell
   - writing or updating Rust Justfile recipes, scripts, or verification commands
 tags: [rust, cargo-deny, cli-output, ci]
+status: settled
 ---
 
 Keep Rust verification commands high-signal so real failures surface immediately instead of being buried in verbose build or dependency trees.

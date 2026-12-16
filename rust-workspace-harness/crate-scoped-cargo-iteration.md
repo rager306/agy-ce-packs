@@ -5,6 +5,7 @@ applies_when:
   - debugging Rust compiler errors, clippy warnings, or failing unit tests
   - writing verification steps in a Rust implementation plan or review checklist
 tags: [rust, cargo, workspace, verification]
+status: settled
 ---
 
 Iterate on the narrowest affected crate set before paying full-workspace compilation and test costs.

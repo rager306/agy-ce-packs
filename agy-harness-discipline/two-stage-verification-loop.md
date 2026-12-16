@@ -5,6 +5,7 @@ applies_when:
   - designing build scripts, Justfiles, or verification checklists for iterative development
   - resolving multiple compiler, linter, typecheck, or test failures reported by a build gate
 tags: [verification, ci, testing, efficiency]
+status: settled
 ---
 
 Structure verification plans and build recipes as a two-stage loop so feedback stays fast without weakening release quality.

@@ -9,3 +9,4 @@ Universal engineering, verification, search/output hygiene, subagent tiering, an
 - `code-graph-and-bounded-outputs.md` — Prefer structural code indexes over blind grep and bound exploratory output.
 - `subagent-tier-and-cache-hygiene.md` — Match subagent model tier to task complexity and keep prompt caches warm.
 - `longitudinal-review-artifacts.md` — Store recurring repository reviews under the configured explainer root as manifest + Markdown + JSONL.
+- `record-rejected-alternatives-in-decisions.md` — Capture rejected alternatives with concrete rationale in ADRs/plans and check them before re-proposing refactors.
