@@ -16,6 +16,7 @@ const EXPECTED_PACKS = {
   ],
   "agy-plugin-platform": [
     "antigravity-transcript-and-subagent-parsing.md",
+    "calibrated-decision-model-gating.md",
     "explicit-pretooluse-decision-and-hook-schemas.md",
     "no-custom-agents-in-public-plugins.md",
     "strict-yaml-skills-and-safe-workspace-writes.md",
