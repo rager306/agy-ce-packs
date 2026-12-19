@@ -22,7 +22,7 @@ Declare `uses:` in a root `compound.yaml` file (supported by Compound Engineerin
 ```yaml
 uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.3.0
+    ref: v1.3.1
 ```
 
 ### Rust workspace subset
@@ -30,7 +30,7 @@ uses:
 ```yaml
 uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.3.0
+    ref: v1.3.1
     pack: [agy-harness-discipline, rust-workspace-harness]
 ```
 
@@ -39,7 +39,7 @@ uses:
 ```yaml
 uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.3.0
+    ref: v1.3.1
     pack: [agy-harness-discipline, rust-workspace-harness, formal-spec]
 ```
 
@@ -48,11 +48,11 @@ uses:
 ```yaml
 uses:
   - source: https://github.com/rager306/agy-ce-packs
-    ref: v1.3.0
+    ref: v1.3.1
     pack: [agy-harness-discipline, agy-plugin-platform]
 ```
 
-After updating `compound.yaml`, run `/ce-setup` (or its bundled `scripts/packs-resolve.py`) to verify each pack resolves at `v1.3.0` with zero errors or warnings.
+After updating `compound.yaml`, run `/ce-setup` (or its bundled `scripts/packs-resolve.py`) to verify each pack resolves at `v1.3.1` with zero errors or warnings.
 
 > Note: Compound Engineering `>= 3.41.0` retired the legacy `packs:` key in `.compound-engineering/config.yaml` in favor of root `compound.yaml` (`uses:`). Remove any legacy `packs:` block from `.compound-engineering/config.yaml` when migrating.
 
