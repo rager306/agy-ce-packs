@@ -8,6 +8,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const EXPECTED_PACKS = {
   "agy-harness-discipline": [
     "code-graph-and-bounded-outputs.md",
+    "code-health-safeguard-before-ship.md",
     "longitudinal-review-artifacts.md",
     "record-rejected-alternatives-in-decisions.md",
     "subagent-tier-and-cache-hygiene.md",
