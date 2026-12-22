@@ -7,7 +7,9 @@ Universal engineering, verification, search/output hygiene, subagent tiering, an
 - `verify-e2e-wiring-before-claiming-done.md` — Prove end-to-end wiring from entrypoint to tests before claiming completion.
 - `two-stage-verification-loop.md` — Run scoped checks during iteration and full workspace gates once at boundaries.
 - `code-health-safeguard-before-ship.md` — Run Code Health safeguards at commit/PR boundaries before review on substantive code changes.
-- `code-graph-and-bounded-outputs.md` — Prefer structural code indexes over blind grep and bound exploratory output.
+- `code-graph-and-bounded-outputs.md` — Route code navigation across `codebase-memory-mcp` and `repowise`, keep safe `repowise` init flags, and bound exploratory output.
+- `explicit-fsm-and-async-contracts.md` — Define explicit state transitions, terminal states, bounded concurrency, and sync/async boundary contracts.
+- `structured-trace-continuity-across-boundaries.md` — Propagate correlation IDs and structured lifecycle telemetry across every process and FSM boundary.
 - `subagent-tier-and-cache-hygiene.md` — Match subagent model tier to task complexity and keep prompt caches warm.
 - `longitudinal-review-artifacts.md` — Store recurring repository reviews under the configured explainer root as manifest + Markdown + JSONL.
 - `record-rejected-alternatives-in-decisions.md` — Capture rejected alternatives with concrete rationale in ADRs/plans and check them before re-proposing refactors.

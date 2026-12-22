@@ -9,8 +9,10 @@ const EXPECTED_PACKS = {
   "agy-harness-discipline": [
     "code-graph-and-bounded-outputs.md",
     "code-health-safeguard-before-ship.md",
+    "explicit-fsm-and-async-contracts.md",
     "longitudinal-review-artifacts.md",
     "record-rejected-alternatives-in-decisions.md",
+    "structured-trace-continuity-across-boundaries.md",
     "subagent-tier-and-cache-hygiene.md",
     "two-stage-verification-loop.md",
     "verify-e2e-wiring-before-claiming-done.md",
@@ -34,6 +36,7 @@ const EXPECTED_PACKS = {
     "crate-scoped-cargo-iteration.md",
     "enforce-layer-boundaries-in-workspace.md",
     "minimal-rust-verification-ladder.md",
+    "no-blocking-in-async-and-span-propagation.md",
     "no-unwrap-or-expect-in-production-paths.md",
     "quiet-cargo-deny-and-bounded-test-output.md",
   ],
