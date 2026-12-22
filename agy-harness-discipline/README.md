@@ -8,7 +8,8 @@ Universal engineering, verification, search/output hygiene, subagent tiering, an
 - `two-stage-verification-loop.md` — Run scoped checks during iteration and full workspace gates once at boundaries.
 - `code-health-safeguard-before-ship.md` — Run Code Health safeguards at commit/PR boundaries before review on substantive code changes.
 - `code-graph-and-bounded-outputs.md` — Route code navigation across `codebase-memory-mcp` and `repowise`, keep safe `repowise` init flags, and bound exploratory output.
-- `explicit-fsm-and-async-contracts.md` — Define explicit state transitions, terminal states, bounded concurrency, and sync/async boundary contracts.
+- `explicit-fsm-and-async-contracts.md` — Define single transition authority, Sans-I/O seams, fencing/idempotency, and paired consistency contracts.
+- `structured-concurrency-and-overload-control.md` — Enforce structured concurrency (zero orphan spawns), bounded queues, calibrated timeouts, and single-layer retry token buckets.
 - `structured-trace-continuity-across-boundaries.md` — Propagate correlation IDs and structured lifecycle telemetry across every process and FSM boundary.
 - `subagent-tier-and-cache-hygiene.md` — Match subagent model tier to task complexity and keep prompt caches warm.
 - `longitudinal-review-artifacts.md` — Store recurring repository reviews under the configured explainer root as manifest + Markdown + JSONL.

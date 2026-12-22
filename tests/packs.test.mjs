@@ -12,6 +12,7 @@ const EXPECTED_PACKS = {
     "explicit-fsm-and-async-contracts.md",
     "longitudinal-review-artifacts.md",
     "record-rejected-alternatives-in-decisions.md",
+    "structured-concurrency-and-overload-control.md",
     "structured-trace-continuity-across-boundaries.md",
     "subagent-tier-and-cache-hygiene.md",
     "two-stage-verification-loop.md",
@@ -33,6 +34,7 @@ const EXPECTED_PACKS = {
     "tla-primed-or-unchanged-and-typeok.md",
   ],
   "rust-workspace-harness": [
+    "cancel-safe-select-and-drain-contracts.md",
     "crate-scoped-cargo-iteration.md",
     "enforce-layer-boundaries-in-workspace.md",
     "minimal-rust-verification-ladder.md",
