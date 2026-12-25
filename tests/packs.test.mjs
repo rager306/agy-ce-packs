@@ -44,6 +44,11 @@ const EXPECTED_PACKS = {
     "no-unwrap-or-expect-in-production-paths.md",
     "quiet-cargo-deny-and-bounded-test-output.md",
   ],
+  "system-design-architecture": [
+    "graph-ratcheted-architecture-fitness.md",
+    "runtime-backed-design-and-v1-scope.md",
+    "trust-boundaries-and-durability-contracts.md",
+  ],
 };
 
 const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
