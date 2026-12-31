@@ -45,6 +45,7 @@ const EXPECTED_PACKS = {
     "quiet-cargo-deny-and-bounded-test-output.md",
   ],
   "system-design-architecture": [
+    "data-driven-generalization-and-extensibility.md",
     "graph-ratcheted-architecture-fitness.md",
     "runtime-backed-design-and-v1-scope.md",
     "trust-boundaries-and-durability-contracts.md",
