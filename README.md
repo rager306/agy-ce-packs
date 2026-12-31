@@ -12,7 +12,7 @@ Compound Packs carry declarative rules only (zero Turn-1 context overhead): `ce-
 | [`rust-workspace-harness`](./rust-workspace-harness/README.md) | Multi-crate Rust workspace iteration, `cargo deny`, crate/ban layer boundaries, Tokio non-blocking/`JoinSet`/`tracing::Span`, cancel-safe `select!`/drain contracts, panic-free production error paths, and minimal verification ladder | 7 |
 | [`agy-plugin-platform`](./agy-plugin-platform/README.md) | Cross-platform Antigravity plugin, hook, transcript-parser, calibrated decision-gating, and strict-YAML skill invariants | 6 |
 | [`formal-spec`](./formal-spec/README.md) | Protocol-level concurrency specs, English-spec source of truth, TLA+ abstraction & `UNCHANGED`/`TypeOk` invariants, and headless TLC workflow | 5 |
-| [`system-design-architecture`](./system-design-architecture/README.md) | Runtime-backed system design, V1 scope & `Buy/Cost/Evidence` gates, Q42/SLO hygiene, trust boundaries, durability & Two Ledgers, zero-downtime lifecycle, four-layer error/schema evolution, and graph-ratcheted architecture fitness | 3 |
+| [`system-design-architecture`](./system-design-architecture/README.md) | Runtime-backed system design, data-driven generalization & safe externalization, V1 scope & `Buy/Cost/Evidence` gates, Q42/SLO hygiene, trust boundaries, durability & Two Ledgers, zero-downtime lifecycle, four-layer error/schema evolution, and graph-ratcheted architecture fitness | 4 |
 
 ## Install in Any Repository
 
