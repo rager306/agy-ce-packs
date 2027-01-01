@@ -157,8 +157,121 @@ test("publishes the exact expected Compound Packs with kebab-case IDs", () => {
   }
 });
 
-test("every pack has a frontmatter-free README.md and valid top-level rules", () => {
+const EXPECTED_EXTENDS = {
+  "agy-plugin-platform": "agy-harness-discipline",
+};
+
+function parseReadmeExtends(packId, readmeText) {
+  const fm = parseFrontmatter(readmeText);
+  if (!fm) {
+    return null;
+  }
+  const nonEmptyLines = fm.lines.map((line) => line.trim()).filter((line) => line && !line.startsWith("#"));
+  assert.equal(
+    nonEmptyLines.length,
+    1,
+    `${packId}/README.md frontmatter may contain only a single extends: key (found ${nonEmptyLines.length} lines)`,
+  );
+  const match = /^extends:\s*(.+)$/.exec(nonEmptyLines[0]);
+  assert.ok(match, `${packId}/README.md frontmatter may only declare extends: <pack-id>`);
+  const target = match[1].trim().replace(/^["']|["']$/g, "");
+  assert.match(target, KEBAB_CASE_RE, `${packId}/README.md extends target must be ASCII kebab-case`);
+  assert.ok(target.length <= 64, `${packId}/README.md extends target must be <= 64 chars`);
+  assert.notEqual(target, packId, `${packId}/README.md must not extend itself`);
+  assert.ok(
+    Object.hasOwn(EXPECTED_PACKS, target),
+    `${packId}/README.md extends unknown pack ${JSON.stringify(target)}`,
+  );
+  return target;
+}
+
+function assertAppliesWhenBlock(fmLines, label) {
+  const appliesIdx = fmLines.findIndex((line) => /^applies_when:\s*$/.test(line));
+  assert.ok(appliesIdx >= 0, `${label} must define block list applies_when:`);
+  const appliesItems = [];
+  for (let i = appliesIdx + 1; i < fmLines.length; i += 1) {
+    const line = fmLines[i];
+    if (!line.trim()) continue;
+    if (/^\S/.test(line)) break;
+    assert.match(line, /^\s+-\s+\S/, `${label} has malformed line inside applies_when block: ${JSON.stringify(line)}`);
+    const item = line.replace(/^\s+-\s+/, "").trim();
+    assertStrictYamlScalar(item, `${label} applies_when[${appliesItems.length}]`);
+    appliesItems.push(item);
+  }
+  assert.ok(appliesItems.length >= 2, `${label} must declare at least 2 applies_when triggers`);
+}
+
+function assertRuleMetadataValid(fm, label, seenTitles) {
+  const titleMatch = fm.raw.match(/^title:\s*(.+)$/m);
+  assert.ok(titleMatch, `${label} must define title`);
+  const titleVal = titleMatch[1].trim();
+  assertStrictYamlScalar(titleVal, `${label} title`);
+  const normalizedTitle = titleVal.replace(/^["']|["']$/g, "").trim();
+  assert.ok(normalizedTitle.length > 10, `${label} title must be descriptive`);
+  assert.equal(
+    seenTitles.has(normalizedTitle),
+    false,
+    `${label} duplicates title used by ${seenTitles.get(normalizedTitle)}`,
+  );
+  seenTitles.set(normalizedTitle, label);
+
+  assertAppliesWhenBlock(fm.lines, label);
+
+  const tagsMatch = fm.raw.match(/^tags:\s*\[([^\]]+)\]\s*$/m);
+  assert.ok(tagsMatch, `${label} must declare a non-empty tags array`);
+  const tags = tagsMatch[1]
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  assert.ok(tags.length >= 2, `${label} must declare at least 2 tags`);
+
+  const statusMatch = fm.raw.match(/^status:\s*(.+)$/m);
+  assert.ok(statusMatch, `${label} must declare status ("settled" or "working-rule")`);
+  const statusVal = statusMatch[1].trim().replace(/^["']|["']$/g, "");
+  assert.ok(
+    statusVal === "settled" || statusVal === "working-rule",
+    `${label} status must be "settled" or "working-rule" (got ${JSON.stringify(statusVal)})`,
+  );
+}
+
+function assertPackRuleFileValid({ packId, packDir, fileName, readmeText, seenTitles }) {
+  const label = `${packId}/${fileName}`;
+  const stem = fileName.replace(/\.md$/, "");
+  assert.match(stem, KEBAB_CASE_RE, `${label} stem must be ASCII kebab-case`);
+
+  const text = fs.readFileSync(path.join(packDir, fileName), "utf8");
+  const bytes = Buffer.byteLength(text, "utf8");
+  assert.ok(bytes <= MAX_RULE_BYTES, `${label} is ${bytes} bytes (max ${MAX_RULE_BYTES})`);
+
+  const fm = parseFrontmatter(text);
+  assert.ok(fm, `${label} must have closed YAML frontmatter`);
+  assertRuleMetadataValid(fm, label, seenTitles);
+
+  assert.ok(fm.body.length >= 120, `${label} body must contain prescriptive guidance`);
+  assert.equal(
+    /Layout reminder, delete once|<Replace this|<One sentence/i.test(text),
+    false,
+    `${label} must not contain template placeholders`,
+  );
+  assert.match(fm.body, /\*\*Exception:\*\*/, `${label} must state explicit Exception guidance`);
+  assert.ok(readmeText.includes(`\`${fileName}\``), `${packId}/README.md must list \`${fileName}\``);
+}
+
+function assertNoExtendsCycles(extendsMap) {
+  for (const [start] of extendsMap) {
+    const visited = new Set([start]);
+    let cur = extendsMap.get(start);
+    while (cur) {
+      assert.equal(visited.has(cur), false, `Circular extends detected involving ${cur}`);
+      visited.add(cur);
+      cur = extendsMap.get(cur);
+    }
+  }
+}
+
+test("every pack has a valid README.md (optional CE 3.42+ extends only) and valid top-level rules", () => {
   const seenTitles = new Map();
+  const extendsMap = new Map();
 
   for (const [packId, expectedRules] of Object.entries(EXPECTED_PACKS)) {
     const packDir = path.join(REPO_ROOT, packId);
@@ -166,8 +279,15 @@ test("every pack has a frontmatter-free README.md and valid top-level rules", ()
     assert.equal(fs.existsSync(readmePath), true, `${packId}/README.md must exist`);
 
     const readmeText = fs.readFileSync(readmePath, "utf8");
-    assert.equal(parseFrontmatter(readmeText), null, `${packId}/README.md must not contain YAML frontmatter`);
-    assert.match(readmeText, new RegExp(`^#\\s+${packId}\\b`), `${packId}/README.md must open with pack heading`);
+    const extTarget = parseReadmeExtends(packId, readmeText);
+    assert.equal(
+      extTarget,
+      EXPECTED_EXTENDS[packId] ?? null,
+      `${packId}/README.md extends mismatch (expected ${EXPECTED_EXTENDS[packId] ?? "none"})`,
+    );
+    if (extTarget) extendsMap.set(packId, extTarget);
+    const readmeBody = parseFrontmatter(readmeText)?.body ?? readmeText;
+    assert.match(readmeBody, new RegExp(`^#\\s+${packId}\\b`), `${packId}/README.md must open with pack heading`);
 
     const mdFiles = fs
       .readdirSync(packDir, { withFileTypes: true })
@@ -176,80 +296,12 @@ test("every pack has a frontmatter-free README.md and valid top-level rules", ()
       .sort();
 
     assert.deepEqual(mdFiles, expectedRules, `Rule list mismatch for pack ${packId}`);
-
     for (const fileName of mdFiles) {
-      const stem = fileName.replace(/\.md$/, "");
-      assert.match(stem, KEBAB_CASE_RE, `${packId}/${fileName} stem must be ASCII kebab-case`);
-
-      const rulePath = path.join(packDir, fileName);
-      const text = fs.readFileSync(rulePath, "utf8");
-      const bytes = Buffer.byteLength(text, "utf8");
-      assert.ok(bytes <= MAX_RULE_BYTES, `${packId}/${fileName} is ${bytes} bytes (max ${MAX_RULE_BYTES})`);
-
-      const fm = parseFrontmatter(text);
-      assert.ok(fm, `${packId}/${fileName} must have closed YAML frontmatter`);
-
-      const titleMatch = fm.raw.match(/^title:\s*(.+)$/m);
-      assert.ok(titleMatch, `${packId}/${fileName} must define title`);
-      const titleVal = titleMatch[1].trim();
-      assertStrictYamlScalar(titleVal, `${packId}/${fileName} title`);
-      const normalizedTitle = titleVal.replace(/^["']|["']$/g, "").trim();
-      assert.ok(normalizedTitle.length > 10, `${packId}/${fileName} title must be descriptive`);
-      assert.equal(
-        seenTitles.has(normalizedTitle),
-        false,
-        `${packId}/${fileName} duplicates title already used by ${seenTitles.get(normalizedTitle)}`,
-      );
-      seenTitles.set(normalizedTitle, `${packId}/${fileName}`);
-
-      const appliesIdx = fm.lines.findIndex((line) => /^applies_when:\s*$/.test(line));
-      assert.ok(appliesIdx >= 0, `${packId}/${fileName} must define block list applies_when:`);
-      const appliesItems = [];
-      for (let i = appliesIdx + 1; i < fm.lines.length; i += 1) {
-        const line = fm.lines[i];
-        if (!line.trim()) {
-          continue;
-        }
-        if (/^\S/.test(line)) {
-          break;
-        }
-        assert.match(
-          line,
-          /^\s+-\s+\S/,
-          `${packId}/${fileName} has malformed line inside applies_when block: ${JSON.stringify(line)}`,
-        );
-        const item = line.replace(/^\s+-\s+/, "").trim();
-        assertStrictYamlScalar(item, `${packId}/${fileName} applies_when[${appliesItems.length}]`);
-        appliesItems.push(item);
-      }
-      assert.ok(appliesItems.length >= 2, `${packId}/${fileName} must declare at least 2 applies_when triggers`);
-
-      const tagsMatch = fm.raw.match(/^tags:\s*\[([^\]]+)\]\s*$/m);
-      assert.ok(tagsMatch, `${packId}/${fileName} must declare a non-empty tags array`);
-      const tags = tagsMatch[1]
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean);
-      assert.ok(tags.length >= 2, `${packId}/${fileName} must declare at least 2 tags`);
-
-      const statusMatch = fm.raw.match(/^status:\s*(.+)$/m);
-      assert.ok(statusMatch, `${packId}/${fileName} must declare status ("settled" or "working-rule")`);
-      const statusVal = statusMatch[1].trim().replace(/^["']|["']$/g, "");
-      assert.ok(
-        statusVal === "settled" || statusVal === "working-rule",
-        `${packId}/${fileName} status must be "settled" or "working-rule" (got ${JSON.stringify(statusVal)})`,
-      );
-
-      assert.ok(fm.body.length >= 120, `${packId}/${fileName} body must contain prescriptive guidance`);
-      assert.equal(
-        /Layout reminder, delete once|<Replace this|<One sentence/i.test(text),
-        false,
-        `${packId}/${fileName} must not contain template placeholders`,
-      );
-      assert.match(fm.body, /\*\*Exception:\*\*/, `${packId}/${fileName} must state explicit Exception guidance`);
-      assert.ok(readmeText.includes(`\`${fileName}\``), `${packId}/README.md must list \`${fileName}\``);
+      assertPackRuleFileValid({ packId, packDir, fileName, readmeText, seenTitles });
     }
   }
+
+  assertNoExtendsCycles(extendsMap);
 });
 
 test("contains zero symlinks and zero nested rule-shaped files", () => {

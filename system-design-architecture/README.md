@@ -1,6 +1,6 @@
 # system-design-architecture
 
-System-design and evolutionary-architecture rules for Compound Engineering workflows (`ce-brainstorm`, `ce-plan`, `ce-doc-review`, `ce-work`, `ce-code-review`, `ce-compound`): runtime-backed design, trust and durability contracts, and graph-ratcheted architecture fitness.
+System-design and evolutionary-architecture rules for Compound Engineering workflows (`ce-brainstorm`, `ce-plan`, `ce-doc-review`, `ce-work`, `ce-code-review`, `ce-pov`, `ce-compound`): runtime-backed design, trust and durability contracts, and graph-ratcheted architecture fitness.
 
 ## Rules
 

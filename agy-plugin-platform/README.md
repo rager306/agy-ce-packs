@@ -1,6 +1,10 @@
+---
+extends: agy-harness-discipline
+---
+
 # agy-plugin-platform
 
-Cross-platform invariants for Antigravity (`agy`) plugins, hooks, transcript parsers, and skills targeting Ubuntu CLI, Windows IDE/App, and WSL.
+Cross-platform invariants for Antigravity (`agy`) plugins, hooks, transcript parsers, and skills targeting Ubuntu CLI, Windows IDE/App, and WSL. Extends `agy-harness-discipline` (Compound Engineering `>= 3.42` loads the base pack automatically from the same source and ref).
 
 ## Rules
 
